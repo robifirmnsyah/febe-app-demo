@@ -1,0 +1,23 @@
+# Use Node.js 18 as base image
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install --production
+
+# Copy application files
+COPY . .
+
+# Expose port 4000
+EXPOSE 4000
+
+# Set environment to production
+ENV NODE_ENV=production
+
+# Start the application
+CMD ["node", "server.js"]
